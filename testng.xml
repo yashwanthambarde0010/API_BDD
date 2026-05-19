@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="API Framework Test Suite" parallel="methods" thread-count="4">
+    <parameter name="env" value="dev"/>
+
+    <test name="Dummy API Tests">
+        <classes>
+            <class name="com.apiframework.runners.ApiTestRunner"/>
+        </classes>
+    </test>
+
+    <test name="Regression Tests">
+        <classes>
+            <class name="com.apiframework.runners.ApiTestRunner"/>
+        </classes>
+    </test>
+
+    <!-- Example of how to add additional test classes -->
+    <!--
+    <test name="Integration Tests">
+        <classes>
+            <class name="com.apiframework.tests.IntegrationTest"/>
+        </classes>
+    </test>
+    -->
+</suite>
+

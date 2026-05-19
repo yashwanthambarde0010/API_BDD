@@ -1,0 +1,12 @@
+postId,userId,title,status
+1,1,sunt aut facere repellat provident occaecati excepturi optio reprehenderit,active
+2,1,qui est esse,active
+3,1,quia et suscipit suscipit recusandae consequuntur expedita et cum reprehenderit,active
+4,2,et tempora molestiae est optio neque consequatur,active
+5,2,nesciunt iusto vel asperiores et,active
+6,3,sit asperiores ipsam voluptatem quisquam est,active
+7,3,dicta sunt vero,active
+8,4,iure et distinctio ut aut officiis,inactive
+9,4,ipsa repellendus fugit nihil sit,active
+10,5,dolorem eum quae aliqua sunt aut fuga sunt in in,active
+

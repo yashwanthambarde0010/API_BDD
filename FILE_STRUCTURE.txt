@@ -1,0 +1,280 @@
+API Automation Framework - File Structure
+==========================================
+
+api-automation-framework/
+
+├── 📄 Configuration & Build Files
+│   ├── pom.xml                          ✅ Maven project with all dependencies
+│   ├── testng.xml                       ✅ TestNG suite configuration
+│   ├── docker-compose.yml               ✅ Docker services (MySQL, PostgreSQL, Redis, MongoDB)
+│   ├── .gitignore                       ✅ Git ignore file
+│   ├── Jenkinsfile                      ✅ Jenkins CI/CD pipeline
+│   └── .github/
+│       └── workflows/
+│           └── ci-cd.yml                ✅ GitHub Actions workflow
+
+├── 📚 Documentation Files
+│   ├── README.md                        ✅ Comprehensive framework documentation
+│   ├── SETUP_GUIDE.md                   ✅ Detailed setup and installation guide
+│   ├── QUICK_START.md                   ✅ Quick start in 5 minutes
+│   └── PROJECT_SUMMARY.md               ✅ Complete project summary
+
+├── 📦 Source Code (src/main/java/com/apiframework/)
+│   ├── client/
+│   │   └── ApiClient.java               ✅ Base API client class
+│   └── utilities/
+│       ├── AssertionUtility.java        ✅ Reusable assertions (fluent API)
+│       ├── CalendarUtility.java         ✅ Calendar operations
+│       ├── ConfigUtility.java           ✅ Configuration loader
+│       ├── DatabaseUtility.java         ✅ Database operations (HikariCP, parameterized queries)
+│       ├── DateTimeUtility.java         ✅ Date/time operations
+│       ├── FileUtility.java             ✅ File I/O (JSON, Excel, CSV, text)
+│       ├── LogUtility.java              ✅ Centralized logging
+│       ├── ReportUtility.java           ✅ ExtentReports + Allure integration
+│       ├── RequestUtility.java          ✅ HTTP request builder
+│       └── ResponseUtility.java         ✅ Response parser
+
+├── 🧪 Test Code (src/test/java/com/apiframework/)
+│   ├── hooks/
+│   │   └── Hooks.java                   ✅ Cucumber hooks (setup/teardown)
+│   ├── runners/
+│   │   └── ApiTestRunner.java           ✅ Cucumber test runner
+│   └── stepdefinitions/
+│       └── DummyApiStepDefinitions.java ✅ BDD step implementations
+
+├── 📋 Test Resources (src/test/resources/)
+│   ├── features/
+│   │   ├── DummyApiTest.feature         ✅ Main API test scenarios (7 scenarios)
+│   │   └── DataDrivenApiTest.feature    ✅ Data-driven test scenarios
+│   └── testdata/
+│       ├── posts.csv                    ✅ Sample test data (CSV)
+│       └── testdata.json                ✅ Sample test data (JSON)
+
+├── ⚙️ Configuration & Resources (src/main/resources/)
+│   ├── config_dev.properties            ✅ Development environment configuration
+│   ├── config_qa.properties             ✅ QA environment configuration
+│   ├── config_prod.properties           ✅ Production environment configuration
+│   └── log4j2.xml                       ✅ Log4j2 logging configuration
+
+└── 🗄️ Database Setup (sql-init/)
+    └── 01-init.sql                      ✅ Database initialization script
+
+===========================================
+TEST SCENARIOS INCLUDED:
+===========================================
+
+DummyApiTest.feature (7 Scenarios):
+  1. ✅ Validate GET API response status code
+  2. ✅ Validate API response contains expected fields
+  3. ✅ Validate API response field values
+  4. ✅ Compare API response with database query result
+  5. ✅ Validate response content type
+  6. ✅ Validate response time
+  7. ✅ Validate multiple response fields (background setup)
+
+DataDrivenApiTest.feature (2 Scenario Outlines):
+  1. ✅ Data-driven GET API validation with multiple post IDs
+  2. ✅ Data-driven response field validation
+
+===========================================
+UTILITIES PROVIDED (10 Total):
+===========================================
+
+1. ✅ ConfigUtility
+   - Load properties from environment-specific files
+   - Multi-environment support (dev, QA, prod)
+   - Configuration caching with singleton pattern
+   Methods: getProperty(), getBaseURL(), getDBHost(), etc.
+
+2. ✅ RequestUtility
+   - Build GET, POST, PUT, DELETE, PATCH requests
+   - Header and parameter management
+   - Request body handling
+   Methods: get(), post(), put(), delete(), patch(), addHeader(), addQueryParam()
+
+3. ✅ ResponseUtility
+   - Parse JSON/XML responses
+   - Extract values using JsonPath
+   - Validate response properties
+   Methods: getJsonPath(), getHeader(), getStatusCode(), getResponseTime()
+
+4. ✅ AssertionUtility
+   - Reusable assertions with fluent API
+   - Status code validation
+   - JSON field assertions
+   - Header assertions
+   Methods: assertStatusCode(), assertJsonPathValue(), assertResponseContains()
+
+5. ✅ DatabaseUtility
+   - Execute SELECT, INSERT, UPDATE, DELETE queries
+   - Connection pooling (HikariCP)
+   - Parameterized queries (SQL injection prevention)
+   - Support for MySQL, PostgreSQL, Oracle
+   Methods: executeQuery(), executeUpdate(), executeSingleRowQuery()
+
+6. ✅ LogUtility
+   - Console and file logging
+   - Different log levels (INFO, DEBUG, ERROR, etc.)
+   - API request/response logging
+   Methods: info(), error(), debug(), logAPIRequest(), logAPIResponse()
+
+7. ✅ FileUtility
+   - JSON read/write
+   - Excel read/write (Apache POI)
+   - CSV read/write (Apache Commons CSV)
+   - Text file operations
+   Methods: readJsonFile(), writeExcelFile(), readCSVFile()
+
+8. ✅ DateTimeUtility
+   - Date formatting and parsing
+   - Date calculations
+   - Timezone support
+   - Timestamp operations
+   Methods: getCurrentDate(), formatDate(), addDays(), getDifferenceInDays()
+
+9. ✅ CalendarUtility
+   - Day of week operations
+   - Leap year detection
+   - Month boundary calculations
+   - Working days calculation
+   Methods: getDayOfWeek(), isLeapYear(), getDaysInMonth(), getWorkingDaysBetween()
+
+10. ✅ ReportUtility
+   - ExtentReports HTML generation
+   - Allure Reports integration
+   - Test logging and step tracking
+   Methods: startTest(), logPass(), logFail(), flushExtentReports()
+
+===========================================
+DEPENDENCIES INCLUDED:
+===========================================
+
+Testing Framework:
+  ✅ RestAssured 4.5.1
+  ✅ TestNG 7.7.0
+  ✅ Cucumber 7.12.0
+
+Reporting:
+  ✅ ExtentReports 5.0.9
+  ✅ Allure 2.21.0
+
+Logging:
+  ✅ Log4j 2.20.0
+
+Data Processing:
+  ✅ Jackson 2.15.2 (JSON)
+  ✅ Apache POI 5.2.3 (Excel)
+  ✅ Apache Commons CSV 1.10.0
+
+Database:
+  ✅ HikariCP 5.0.1 (Connection Pooling)
+  ✅ MySQL Connector 8.0.33
+  ✅ PostgreSQL Connector 42.6.0
+  ✅ Oracle JDBC 21.9.0.0
+
+Utilities:
+  ✅ AssertJ 3.24.1
+  ✅ Hamcrest 2.2
+  ✅ Lombok 1.18.30
+
+===========================================
+BUILD & EXECUTION COMMANDS:
+===========================================
+
+# Build Project
+mvn clean install
+
+# Run All Tests
+mvn test -Denv=dev
+mvn test -Denv=qa
+mvn test -Denv=prod
+
+# Run Specific Tests
+mvn test -Dcucumber.filter.tags="@api"
+mvn test -Dcucumber.filter.tags="@regression"
+mvn test -Dcucumber.filter.name="Data"
+
+# Parallel Execution
+mvn test -DthreadCount=4 -Dparallel=methods
+
+# Skip Tests
+mvn clean install -DskipTests
+
+# Generate Allure Report
+mvn allure:report
+mvn allure:serve
+
+===========================================
+DATABASE SUPPORT:
+===========================================
+
+✅ MySQL 8.0+
+   Config: config_dev.properties (db.type=mysql)
+
+✅ PostgreSQL 12+
+   Config: config_qa.properties (db.type=postgresql)
+
+✅ Oracle 19c+
+   Config: config_prod.properties (db.type=oracle)
+
+Docker Setup:
+   docker-compose up -d
+
+===========================================
+CI/CD PIPELINES INCLUDED:
+===========================================
+
+✅ Jenkins Pipeline (Jenkinsfile)
+   - Multi-stage build
+   - Parallel test execution
+   - Email notifications
+   - Artifact archiving
+   - SonarQube integration ready
+
+✅ GitHub Actions (.github/workflows/ci-cd.yml)
+   - Matrix strategy (Java 11, 17)
+   - Multiple environments
+   - Code quality checks
+   - Security scanning
+   - Performance testing
+   - Artifact upload
+
+===========================================
+FEATURES SUPPORTED:
+===========================================
+
+✅ REST API Testing (GET, POST, PUT, DELETE, PATCH)
+✅ BDD with Cucumber
+✅ Data-Driven Testing (CSV, JSON, Excel)
+✅ Database Validation
+✅ Multi-Environment Support
+✅ Parallel Execution
+✅ Connection Pooling
+✅ Parameterized Queries
+✅ Professional Reporting
+✅ Comprehensive Logging
+✅ CI/CD Integration
+✅ Docker Support
+✅ Fluent Assertion API
+✅ Response Time Validation
+✅ JSON Schema Validation
+
+===========================================
+READY FOR PRODUCTION:
+===========================================
+
+✅ Security: Parameterized queries, secure configs
+✅ Performance: Connection pooling, async logging
+✅ Scalability: Parallel execution, multi-environment
+✅ Maintainability: Modular, well-documented
+✅ Extensibility: Reusable utilities, plugin architecture
+✅ Documentation: Comprehensive setup and usage guides
+✅ CI/CD: Jenkins and GitHub Actions ready
+✅ Error Handling: Try-catch, logging, reporting
+
+===========================================
+FRAMEWORK VERSION: 1.0.0
+DELIVERY DATE: May 7, 2026
+STATUS: PRODUCTION READY ✅
+===========================================
+

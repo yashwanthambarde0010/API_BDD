@@ -1,0 +1,72 @@
+{
+  "testData": [
+    {
+      "id": 1,
+      "userId": 1,
+      "title": "sunt aut facere repellat provident occaecati excepturi optio reprehenderit",
+      "body": "quia et suscipit suscipit recusandae consequuntur expedita et cum reprehenderit molestiae ut ut quas totam nostrum rerum est autem sunt rem eveniet architecto",
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "userId": 1,
+      "title": "qui est esse",
+      "body": "est rerum tempore vitae sequi sint nihil reprehenderit dolor beatae ea sequi at",
+      "status": "active"
+    },
+    {
+      "id": 3,
+      "userId": 1,
+      "title": "quia et suscipit suscipit recusandae consequuntur expedita et cum reprehenderit molestiae",
+      "body": "repudiandae iusto deleniti rerum neque molestias rem sunt cum accusantium",
+      "status": "active"
+    },
+    {
+      "id": 4,
+      "userId": 2,
+      "title": "et tempora molestiae est optio neque consequatur",
+      "body": "et rerum necessitatibus minus quia ex et excepturi eveniet assumenda sunt aut incidunt ut in dicta sed ut perspiciatis enim esse",
+      "status": "active"
+    },
+    {
+      "id": 5,
+      "userId": 2,
+      "title": "nesciunt iusto vel asperiores et",
+      "body": "quia expedita modi sunt neque voluptates eos odit minima sit modi inventore sed cumque quasi in quas a est et quia sunt",
+      "status": "active"
+    }
+  ],
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/posts/{id}",
+      "description": "Get a specific post",
+      "expectedStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/posts",
+      "description": "Get all posts",
+      "expectedStatus": 200
+    },
+    {
+      "method": "POST",
+      "path": "/posts",
+      "description": "Create a new post",
+      "expectedStatus": 201
+    },
+    {
+      "method": "PUT",
+      "path": "/posts/{id}",
+      "description": "Update a post",
+      "expectedStatus": 200
+    },
+    {
+      "method": "DELETE",
+      "path": "/posts/{id}",
+      "description": "Delete a post",
+      "expectedStatus": 200
+    }
+  ]
+}
+

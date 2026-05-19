@@ -1,0 +1,166 @@
+name: API Tests CI/CD
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+  schedule:
+    # Run tests daily at 2 AM UTC
+    - cron: '0 2 * * *'
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        java-version: [11, 17]
+        environment: [dev, qa]
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Set up Java ${{ matrix.java-version }}
+      uses: actions/setup-java@v3
+      with:
+        java-version: ${{ matrix.java-version }}
+        distribution: 'temurin'
+        cache: maven
+
+    - name: Display Java version
+      run: java -version
+
+    - name: Display Maven version
+      run: mvn --version
+
+    - name: Build project
+      run: mvn clean install -DskipTests
+
+    - name: Run Unit Tests
+      run: mvn test -Denv=${{ matrix.environment }} -DskipITs
+
+    - name: Run API Tests
+      run: mvn test -Denv=${{ matrix.environment }}
+
+    - name: Generate Reports
+      if: always()
+      run: mvn allure:report
+
+    - name: Upload Test Results
+      if: always()
+      uses: actions/upload-artifact@v3
+      with:
+        name: test-results-${{ matrix.java-version }}-${{ matrix.environment }}
+        path: |
+          target/reports/
+          target/logs/
+
+    - name: Publish Test Report
+      if: always()
+      uses: dorny/test-reporter@v1
+      with:
+        name: 'Test Results (${{ matrix.java-version }}, ${{ matrix.environment }})'
+        path: 'target/surefire-reports/*.xml'
+        reporter: 'java-junit'
+
+    - name: Upload Allure Report
+      if: always()
+      uses: actions/upload-artifact@v3
+      with:
+        name: allure-report-${{ matrix.java-version }}-${{ matrix.environment }}
+        path: target/allure-report/
+
+    - name: Comment PR with Test Results
+      if: github.event_name == 'pull_request' && always()
+      uses: dawidd6/action-send-mail@v3
+      with:
+        server_address: ${{ secrets.EMAIL_SERVER }}
+        server_port: ${{ secrets.EMAIL_PORT }}
+        username: ${{ secrets.EMAIL_USERNAME }}
+        password: ${{ secrets.EMAIL_PASSWORD }}
+        subject: 'API Tests Results for PR #${{ github.event.pull_request.number }}'
+        to: 'team@example.com'
+        from: 'ci@example.com'
+        body: |
+          Test Results for PR #${{ github.event.pull_request.number }}
+          
+          Java Version: ${{ matrix.java-version }}
+          Environment: ${{ matrix.environment }}
+          
+          View details: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+  code-quality:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Set up Java
+      uses: actions/setup-java@v3
+      with:
+        java-version: 11
+        distribution: 'temurin'
+        cache: maven
+
+    - name: SonarQube Scan
+      run: |
+        mvn clean verify sonar:sonar \
+          -Dsonar.projectKey=api-framework \
+          -Dsonar.host.url=${{ secrets.SONAR_HOST_URL }} \
+          -Dsonar.login=${{ secrets.SONAR_TOKEN }}
+      continue-on-error: true
+
+  security-scan:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Set up Java
+      uses: actions/setup-java@v3
+      with:
+        java-version: 11
+        distribution: 'temurin'
+        cache: maven
+
+    - name: Dependency Check
+      run: |
+        mvn org.owasp:dependency-check-maven:check
+      continue-on-error: true
+
+    - name: Upload Security Report
+      if: always()
+      uses: actions/upload-artifact@v3
+      with:
+        name: dependency-check-report
+        path: target/dependency-check-report.html
+
+  performance-test:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule'
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Set up Java
+      uses: actions/setup-java@v3
+      with:
+        java-version: 11
+        distribution: 'temurin'
+        cache: maven
+
+    - name: Run Performance Tests
+      run: mvn test -Denv=qa -Dcucumber.filter.tags="@performance"
+
+    - name: Upload Performance Results
+      if: always()
+      uses: actions/upload-artifact@v3
+      with:
+        name: performance-results
+        path: target/reports/
+

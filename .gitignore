@@ -1,0 +1,108 @@
+# Maven
+target/
+.m2/
+*.jar
+*.war
+*.ear
+dependency-reduced-pom.xml
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Eclipse
+bin/
+.metadata
+.classpath
+.project
+.settings
+
+# IntelliJ
+*.iml
+*.iws
+*.ipr
+out/
+
+# Logs
+logs/
+target/logs/
+*.log
+
+# Test reports
+target/reports/
+test-output/
+allure-results/
+cucumber-report/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# OS
+.DS_Store
+Thumbs.db
+.gitignore~
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+
+# Maven wrapper
+.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.properties
+
+# Node (if using Node dependencies)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+
+# Gradle (if migrating from Maven)
+.gradle/
+build/
+
+# Package managers
+package-lock.json
+yarn.lock
+
+# Coverage reports
+coverage/
+*.gcov
+*.gcda
+*.gcno
+
+# Configuration secrets (NEVER commit sensitive data)
+config_prod.properties.bak
+secrets.properties
+credentials.json
+*.key
+*.pem
+
+# Compiled files
+*.class
+*.o
+*.so
+
+# Archives
+*.zip
+*.tar.gz
+*.rar
+
